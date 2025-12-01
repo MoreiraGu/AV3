@@ -1,0 +1,42 @@
+{
+  "name": "aerocode-api",
+  "version": "1.0.0",
+  "description": "API de gerenciamento de aeronaves, peças, etapas, testes e relatórios",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "build": "tsc",
+    "dev": "nodemon --watch \"src/**/*.ts\" --exec ts-node src/server.ts",
+
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "keywords": [
+    "API",
+    "TypeScript",
+    "Aeronave",
+    "Gestão"
+  ],
+  "author": "Gustavo",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "@prisma/client": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/body-parser": "^1.19.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.25",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20.6.2",
+    "@types/readline-sync": "^1.4.8",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.2.2",
+    "prisma": "^6.0.0"
+  }
+}

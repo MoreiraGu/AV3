@@ -1,0 +1,121 @@
+// =========================
+// CONFIGURAÇÃO DO BANCO
+// =========================
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// =========================
+// TABELA: clientes
+// =========================
+model clientes {
+  id       Int      @id @default(autoincrement())
+  nome     String
+  email    String   @unique
+  telefone String?
+
+  // Relação com aeronaves
+  aeronaves aeronaves[]
+}
+
+// =========================
+// TABELA: funcionarios
+// =========================
+model funcionarios {
+  id             String   @id @db.VarChar(10)
+  nome           String
+  telefone       String?
+  endereco       String?
+  usuario        String?  @unique
+  senha          String?
+  nivelPermissao String
+
+  // Relação N:N com etapas
+  etapas etapa_funcionarios[]
+}
+
+// =========================
+// TABELA: aeronaves
+// =========================
+model aeronaves {
+  codigo       String   @id @db.VarChar(10)
+  modelo       String
+  tipo         String
+  capacidade   Int?
+  alcance      Int?
+  dataEntrega  DateTime?
+  clienteId    Int?
+
+  cliente clientes? @relation(fields: [clienteId], references: [id])
+
+  pecas   pecas[]
+  etapas  etapas[]
+  testes  testes[]
+}
+
+// =========================
+// TABELA: pecas
+// =========================
+model pecas {
+  id             Int      @id @default(autoincrement())
+  nome           String
+  tipo           String
+  fornecedor     String?
+  status         String
+  aeronaveCodigo String?  @db.VarChar(10)
+
+  aeronave aeronaves? @relation(fields: [aeronaveCodigo], references: [codigo])
+}
+
+// =========================
+// TABELA: etapas
+// =========================
+model etapas {
+  id             Int      @id @default(autoincrement())
+  nome           String
+  prazo          DateTime
+  status         String
+  aeronaveCodigo String? @db.VarChar(10)
+
+  aeronave aeronaves? @relation(fields: [aeronaveCodigo], references: [codigo])
+
+  funcionarios etapa_funcionarios[]
+}
+
+// =========================
+// TABELA PIVÔ: etapa_funcionarios
+// =========================
+model etapa_funcionarios {
+  etapaId       Int
+  funcionarioId String @db.VarChar(10)
+
+  etapa       etapas       @relation(fields: [etapaId], references: [id], onDelete: Cascade)
+  funcionario funcionarios @relation(fields: [funcionarioId], references: [id], onDelete: Cascade)
+
+  @@id([etapaId, funcionarioId])
+}
+
+// =========================
+// TABELA: testes
+// =========================
+model testes {
+  id             Int      @id @default(autoincrement())
+  tipo           String
+  resultado      String
+  aeronaveCodigo String? @db.VarChar(10)
+
+  aeronave aeronaves? @relation(fields: [aeronaveCodigo], references: [codigo])
+}
+
+// =========================
+// TABELA: relatorios
+// =========================
+model relatorios {
+  id       Int    @id @default(autoincrement())
+  conteudo Json
+}
